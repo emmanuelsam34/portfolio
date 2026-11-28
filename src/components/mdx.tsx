@@ -26,8 +26,6 @@ type CustomMDXProps = {
 export function headingId(text: string) {
   return text
     .toLowerCase()
-    .replace(/<[^>]+>/g, "")
-    .replace(/&[a-z#0-9]+;/g, "")
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-+|-+$/g, "");
 }
