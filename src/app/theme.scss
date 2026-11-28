@@ -226,6 +226,11 @@ body > main {
   padding-top: 76px;
 }
 
+/* While the opening loader is up the page stays still */
+html[data-loading] body {
+  overflow: hidden;
+}
+
 .sr-only {
   position: absolute;
   width: 1px;

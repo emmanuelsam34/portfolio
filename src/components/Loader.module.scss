@@ -1,0 +1,182 @@
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  color: var(--brand-ink);
+}
+
+.bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+/* Phone-shaped frame flicking through project shots */
+.frame {
+  position: relative;
+  z-index: 2;
+  width: clamp(150px, 16vw, 230px);
+  aspect-ratio: 9 / 16;
+  border-radius: 18px;
+  overflow: hidden;
+  background: rgba(0, 0, 0, 0.25);
+  box-shadow:
+    0 0 0 6px var(--paper-2),
+    0 30px 70px -30px rgba(0, 0, 0, 0.6);
+
+  img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+  }
+
+  img.on {
+    opacity: 1;
+  }
+}
+
+/* Big serif line on the left, handwritten reply on the right */
+.line {
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  top: 50%;
+  width: min(1180px, 92vw);
+  translate: -50% -50%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  pointer-events: none;
+}
+
+.big {
+  margin: 0;
+  max-width: 34%;
+  font: 700 clamp(36px, 5.6vw, 92px) / 0.92 var(--font-display);
+  font-variation-settings: "SOFT" 100, "WONK" 1, "opsz" 144;
+  letter-spacing: -0.02em;
+}
+
+.hand {
+  margin: 0;
+  max-width: 30%;
+  font: 700 clamp(24px, 2.8vw, 42px) / 1.05 var(--font-hand);
+  color: var(--accent);
+  text-align: right;
+  transform: rotate(-4deg);
+}
+
+/* Paper plane and its dotted trail */
+.plane {
+  position: absolute;
+  z-index: 4;
+  left: 0;
+  top: 0;
+  width: 60px;
+  overflow: visible;
+  pointer-events: none;
+
+  path {
+    fill: var(--paper-2);
+    stroke: var(--brand-ink);
+    stroke-width: 1.8;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+  }
+}
+
+.trail {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+
+  path {
+    fill: none;
+    stroke: var(--brand-ink);
+    stroke-width: 1.8;
+    stroke-dasharray: 2 10;
+    stroke-linecap: round;
+    opacity: 0.5;
+  }
+}
+
+.count {
+  position: absolute;
+  right: var(--gutter);
+  bottom: var(--gutter);
+  z-index: 3;
+  font: 700 clamp(40px, 5vw, 72px) / 0.8 var(--font-display);
+  font-variation-settings: "SOFT" 100, "WONK" 1, "opsz" 144;
+  font-variant-numeric: tabular-nums;
+}
+
+.meta {
+  position: absolute;
+  left: var(--gutter);
+  bottom: var(--gutter);
+  z-index: 3;
+  font: 700 11px / 1.6 var(--font-body);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.skip {
+  position: absolute;
+  top: var(--gutter);
+  right: var(--gutter);
+  z-index: 5;
+  padding: 0 0 3px;
+  border: 0;
+  border-bottom: 1px solid currentColor;
+  background: none;
+  color: inherit;
+  font: 700 11px / 1 var(--font-body);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+/* Phones: lines stack above and below the frame */
+@media (max-width: 760px) {
+  .line {
+    flex-direction: column;
+    justify-content: space-between;
+    height: min(76svh, 660px);
+    text-align: center;
+  }
+
+  .big,
+  .hand {
+    max-width: 100%;
+    text-align: center;
+  }
+
+  .big {
+    font-size: 11vw;
+  }
+
+  .hand {
+    font-size: 7.5vw;
+  }
+
+  .frame {
+    width: 40vw;
+  }
+}
+
+/* Never shown for reduced motion (the component also removes itself) */
+@media (prefers-reduced-motion: reduce) {
+  .loader {
+    display: none;
+  }
+}

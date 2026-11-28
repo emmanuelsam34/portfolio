@@ -332,6 +332,14 @@ const home = {
   heroLead: "I build apps people rely on, and run the servers under them.",
   heroBody:
     "Tutoring platforms, payments, KYC and live classes for LIBL and client teams. Mobile, web, desktop and the infrastructure in between.",
+  // Opening loader: one pair of lines per frame (big serif line + handwritten reply)
+  loaderLines: [
+    { big: "I build apps", hand: "that people actually open." },
+    { big: "I run the servers", hand: "so the apps stay up." },
+    { big: "I ship it end to end", hand: "then fix it at 2am. kidding. mostly." },
+  ],
+  // Project shots the loader frame flicks through (by slug)
+  loaderShots: ["libl-classroom-tutor-app", "libl-classroom-student-app", "bbb-live-class-infrastructure"],
   // Small card under the phone on the right
   nowLabel: "Now building",
   nowTitle: "LIBL Online School enrollment portal",

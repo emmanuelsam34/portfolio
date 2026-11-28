@@ -5,6 +5,7 @@ import Link from "next/link";
 import gsap from "gsap";
 
 import { Scraps } from "@/components/Scraps";
+import { whenSiteLoaded } from "@/components/siteLoaded";
 import styles from "./HomeHero.module.scss";
 
 interface Shot {
@@ -51,8 +52,8 @@ export function HomeHero(props: HomeHeroProps) {
     if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const ctx = gsap.context(() => {
       const scraps = gsap.utils.toArray<HTMLElement>(".scrap", el);
-      gsap
-        .timeline({ defaults: { ease: "expo.out" }, delay: 0.15 })
+      const intro = gsap
+        .timeline({ defaults: { ease: "expo.out" }, delay: 0.15, paused: true })
         .fromTo(
           scraps,
           { opacity: 0, y: -80, rotate: () => gsap.utils.random(-30, 30) },
@@ -64,8 +65,12 @@ export function HomeHero(props: HomeHeroProps) {
         .fromTo(`.${styles.door}`, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.9, stagger: 0.07 }, 0.7)
         .fromTo(`.${styles.noteWrap} path`, { strokeDashoffset: 120 }, { strokeDashoffset: 0, duration: 1, ease: "power2.inOut" }, 1.2)
         .fromTo(`.${styles.noteWrap} .hand`, { opacity: 0 }, { opacity: 1, duration: 0.6 }, 1.2);
-
-      gsap.to(`.${styles.cut}`, { y: -8, duration: 3.2, ease: "sine.inOut", yoyo: true, repeat: -1, delay: 2 });
+      // hold the entrance until the opening loader has revealed the page,
+      // and only start the photo's slow float once it has landed
+      whenSiteLoaded().then(() => {
+        intro.play();
+        gsap.to(`.${styles.cut}`, { y: -8, duration: 3.2, ease: "sine.inOut", yoyo: true, repeat: -1, delay: 2 });
+      });
 
       // Phones: two hands play a gentle tug-of-war with the name.
       // Each hand slides in from fully off-screen on its own side, grips an end
@@ -117,7 +122,8 @@ export function HomeHero(props: HomeHeroProps) {
         window.addEventListener("resize", place);
 
         // repeatRefresh re-reads the off-screen distances on every loop
-        const tl = gsap.timeline({ repeat: -1, repeatDelay: 3, delay: 2.2, repeatRefresh: true, defaults: { ease: "sine.inOut" } });
+        const tl = gsap.timeline({ repeat: -1, repeatDelay: 3, delay: 2.2, repeatRefresh: true, paused: true, defaults: { ease: "sine.inOut" } });
+        whenSiteLoaded().then(() => tl.play());
         tl.call(() => {
           if (!base.some(Boolean)) base = scraps.map((s) => Number(gsap.getProperty(s, "rotate")) || 0);
           place();
@@ -240,7 +246,7 @@ export function HomeHero(props: HomeHeroProps) {
         </div>
 
         <div className={styles.side}>
-          <Link className={styles.clip} href="/work" aria-label="See the projects">
+          <Link className={styles.clip} href="/work" aria-label="See the projects" data-loader-target>
             {props.shots.map((s, i) => (
               // eslint-disable-next-line @next/next/no-img-element
               <img key={s.src} src={s.src} alt="" className={i === shot ? styles.on : undefined} loading={i < 2 ? "eager" : "lazy"} />
