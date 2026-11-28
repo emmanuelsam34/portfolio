@@ -16,7 +16,7 @@ interface LoaderProps {
   shots: string[];
 }
 
-const SEG = 1.4; // seconds per frame: long enough to read each line
+const SEG = 2; // seconds per frame (3 frames, so about 6s to 100%): long enough to read each line
 
 /**
  * The opening loader, modelled on the reference: crumpled paper, a paper
