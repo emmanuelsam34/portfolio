@@ -7,9 +7,10 @@ import { Caveat, Figtree, Fraunces, Source_Code_Pro } from "next/font/google";
 
 import { Footer, Header, RouteGuard } from "@/components";
 import { Motion } from "@/components/Motion";
+import { Loader } from "@/components/Loader";
 import { SiteChrome } from "@/components/SiteChrome";
 import { baseURL, style } from "@/app/resources";
-import { person, home, social } from "@/app/resources/content";
+import { person, home, social, work } from "@/app/resources/content";
 
 export async function generateMetadata() {
   return {
@@ -83,8 +84,22 @@ export default function RootLayout({ children }: RootLayoutProps) {
       data-surface={style.surface}
       data-transition={style.transition}
       className={classNames(primary.variable, secondary.variable, tertiary.variable, code.variable)}
+      data-loading=""
     >
       <body>
+        {/* Without JavaScript there is no loader: show and scroll the page normally */}
+        <noscript>
+          <style>{`[data-site-loader]{display:none!important}html[data-loading] body{overflow:auto!important}`}</style>
+        </noscript>
+        <Loader
+          name={person.name}
+          role={`Engineer, ${person.location.split(",")[0]}`}
+          lines={home.loaderLines}
+          shots={home.loaderShots
+            .map((slug) => work.featuredProjects.find((p) => p.slug === slug)?.images[0])
+            .filter((src): src is string => Boolean(src))
+            .map((src) => src.replace("w=1600", "w=520"))}
+        />
         <div className="paper" aria-hidden="true" />
         <div className="grain" aria-hidden="true" />
         <Header />

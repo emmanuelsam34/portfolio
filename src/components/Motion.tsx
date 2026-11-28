@@ -8,6 +8,7 @@ import { SplitText } from "gsap/SplitText";
 import Lenis from "lenis";
 
 import { Scraps } from "./Scraps";
+import { whenSiteLoaded } from "./siteLoaded";
 import styles from "./Motion.module.scss";
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
@@ -137,7 +138,8 @@ export function Motion({ word }: MotionProps) {
     let ctx: gsap.Context | undefined;
     let cancelled = false;
 
-    finish().then(() => {
+    // after a page wipe, or after the opening loader on the first visit
+    Promise.all([finish(), whenSiteLoaded()]).then(() => {
       if (cancelled || reduce.current) return;
       ctx = gsap.context(() => {
         document.querySelectorAll<HTMLElement>("main [data-split]").forEach((el) => {
