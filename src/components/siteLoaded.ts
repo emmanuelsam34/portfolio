@@ -9,7 +9,7 @@ export function whenSiteLoaded(): Promise<void> {
     const done = () => resolve();
     window.addEventListener("site:loaded", done, { once: true });
     // never leave a page waiting if something goes wrong
-    window.setTimeout(done, 9000);
+    window.setTimeout(done, 14000); // loader is ~6s, plus up to 4s waiting for images, plus the exit
   });
 }
 
