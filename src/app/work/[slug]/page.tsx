@@ -13,6 +13,25 @@ import styles from "../project-page.module.scss";
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
+function serializeJsonLd(data: object) {
+  return JSON.stringify(data).replace(/[<>&\u2028\u2029]/g, (character) => {
+    switch (character) {
+      case "<":
+        return "\\u003c";
+      case ">":
+        return "\\u003e";
+      case "&":
+        return "\\u0026";
+      case "\u2028":
+        return "\\u2028";
+      case "\u2029":
+        return "\\u2029";
+      default:
+        return character;
+    }
+  });
+}
+
 interface WorkParams {
   params: {
     slug: string;
@@ -92,7 +111,7 @@ export default function Project({ params }: WorkParams) {
         type="application/ld+json"
         suppressHydrationWarning
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
+          __html: serializeJsonLd({
             "@context": "https://schema.org",
             "@type": "SoftwareApplication",
             name: project.name,
